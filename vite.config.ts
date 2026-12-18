@@ -18,5 +18,7 @@ function metaFromConfig(): Plugin {
 
 export default defineConfig({
   plugins: [react(), metaFromConfig()],
+  // En GitHub Pages el sitio vive en /luz-add488/ (lo pasa el workflow con BASE_PATH)
+  base: process.env.BASE_PATH ?? '/',
   server: { host: true },
 })

@@ -58,19 +58,19 @@ npm run shots -- --reduced            # con movimiento reducido
 
 `npm run shots` también te avisa si en alguna pantalla aparece scroll horizontal o hay errores en la consola.
 
-## Publicar en Vercel (paso a paso)
+## Publicar (GitHub Pages)
 
-1. Sube el proyecto a un repositorio **privado** de GitHub:
+La página está en **https://daniel-alvarado-0108.github.io/luz-add488/**
 
-   ```bash
-   git remote add origin https://github.com/TU-USUARIO/NOMBRE-PRIVADO.git
-   git push -u origin main
-   ```
+Se publica sola: cada vez que subes un cambio a `main`, GitHub la vuelve a construir (pestaña **Actions** del repo, tarda 1–2 minutos).
 
-2. Entra en [vercel.com](https://vercel.com), haz clic en **Add New › Project** e importa ese repositorio.
-3. Ponle al proyecto un nombre difícil de adivinar, por ejemplo `luz-k7q2m9`. Ese nombre forma la URL.
-4. Vercel detecta Vite solo: el comando de build es `npm run build` y la carpeta de salida es `dist`. Haz clic en **Deploy**.
-5. Copia la URL que te dé Vercel (por ejemplo `https://luz-k7q2m9.vercel.app`) y pégala en `siteUrl` dentro de `src/content/config.ts`, sin la barra final. Haz commit y push: Vercel vuelve a publicar solo. Sin este paso, WhatsApp no muestra la imagen de vista previa.
-6. Pruébalo antes de mandárselo: abre la URL en tu celular y comparte el enlace contigo mismo por WhatsApp para ver cómo se ve la vista previa.
+```bash
+git add -A
+git commit -m "Ajusto textos"
+git push
+```
 
-Privacidad: la página tiene `noindex` y `robots.txt` bloquea todo, así que los buscadores no la muestran. Además, nada enlaza hacia ella. Cualquiera que tenga el enlace puede abrirla, así que compártelo solo con ella.
+- Si cambias el nombre del repo, cambia también `siteUrl` en `src/content/config.ts` (sin la barra final). WhatsApp la usa para la imagen de vista previa.
+- Pruébalo antes de mandárselo: abre la URL en tu celular y comparte el enlace contigo mismo por WhatsApp para ver la vista previa.
+
+Privacidad: la página tiene `noindex`, así que los buscadores no la muestran, y nada enlaza hacia ella. Pero el repositorio es **público**: cualquiera que entre a tu perfil de GitHub puede ver el código y las fotos optimizadas. Las fotos originales (`fotos-originales/`, `img/`) y las marcadas como `oculta` nunca se suben. Cualquiera que tenga el enlace puede abrir la página, así que compártelo solo con ella.

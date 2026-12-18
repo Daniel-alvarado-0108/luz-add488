@@ -3,7 +3,7 @@ import { historia } from '../content/historia.es'
 
 export interface PhotoEntry {
   id: string
-  /** ruta base, ej: "photos/abc123" → /photos/abc123-800.webp */
+  /** ruta base, ej: "photos/abc123" → {base}/photos/abc123-800.webp */
   src: string
   width: number
   height: number
@@ -57,10 +57,10 @@ export function galleryPhotos(): PhotoEntry[] {
 }
 
 export function srcSet(p: PhotoEntry, format: 'avif' | 'webp') {
-  return p.widths.map((w) => `/${p.src}-${w}.${format} ${w}w`).join(', ')
+  return p.widths.map((w) => `${import.meta.env.BASE_URL}${p.src}-${w}.${format} ${w}w`).join(', ')
 }
 
 export function fallbackSrc(p: PhotoEntry) {
   const w = p.widths.includes(800) ? 800 : p.widths[p.widths.length - 1]
-  return `/${p.src}-${w}.webp`
+  return `${import.meta.env.BASE_URL}${p.src}-${w}.webp`
 }

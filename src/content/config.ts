@@ -7,10 +7,10 @@ export const config = {
   startDate: '2026-07-25T00:00:00-04:00',
 
   /**
-   * URL pública del sitio, SIN barra final, cuando ya esté en Vercel.
-   * Ej: 'https://luz-k7q2m9.vercel.app'. WhatsApp la necesita para mostrar la vista previa.
+   * URL pública del sitio (GitHub Pages), SIN barra final.
+   * WhatsApp la necesita para mostrar la vista previa.
    */
-  siteUrl: '',
+  siteUrl: 'https://daniel-alvarado-0108.github.io/luz-add488',
 
   /** Texto que se ve al compartir el enlace (WhatsApp) y en la pestaña. */
   meta: {

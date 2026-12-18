@@ -6,3 +6,7 @@ shots
 .vercel
 *.local
 img/
+
+# notas privadas del proyecto (no se publican)
+CLAUDE.md
+*.tsbuildinfo
