@@ -43,6 +43,10 @@ for (const file of files) {
   const hash = createHash('sha1').update(buf).digest('hex').slice(0, 8)
   const id = `${slug(path.parse(file).name)}-${hash.slice(0, 4)}`
   const prev = prevById.get(id)
+  // conserva lo que editaste a mano (también si la foto se reemplazó con el mismo nombre)
+  const edited = prev ?? previous.find((p) => p.file === file)
+  // "oculta": no se genera ni se publica ningún archivo de esa foto
+  const hidden = edited?.section === 'oculta'
 
   try {
     const meta = await sharp(buf, { failOn: 'none' }).metadata()
@@ -52,9 +56,9 @@ for (const file of files) {
     const widths = WIDTHS.filter((w) => w < width)
     if (width < WIDTHS[WIDTHS.length - 1]) widths.push(width)
 
-    const upToDate = prev && prev.hash === hash && widths.every((w) => existsSync(path.join(OUT, `${id}-${w}.avif`)) && existsSync(path.join(OUT, `${id}-${w}.webp`)))
+    const upToDate = hidden || (prev && prev.hash === hash && widths.every((w) => existsSync(path.join(OUT, `${id}-${w}.avif`)) && existsSync(path.join(OUT, `${id}-${w}.webp`))))
 
-    let blur = prev?.blur
+    let blur = hidden ? undefined : prev?.blur
     if (!upToDate) {
       for (const w of widths) {
         const base = sharp(buf, { failOn: 'none' }).rotate().resize({ width: w, withoutEnlargement: true })
@@ -80,7 +84,7 @@ for (const file of files) {
       src: `photos/${id}`,
       width,
       height,
-      widths,
+      widths: hidden ? [] : widths,
       orientation: ratio > 1.1 ? 'landscape' : ratio < 0.9 ? 'portrait' : 'square',
       blur,
       alt: '',
@@ -89,8 +93,6 @@ for (const file of files) {
       focalPoint: '50% 50%',
       ...(date ? { date } : {}),
     }
-    // conserva lo que editaste a mano (también si la foto se reemplazó con el mismo nombre)
-    const edited = prev ?? previous.find((p) => p.file === file)
     if (edited) for (const k of EDITABLE) if (edited[k] !== undefined) entry[k] = edited[k]
 
     result.push(entry)
@@ -101,7 +103,7 @@ for (const file of files) {
 }
 
 // borra versiones optimizadas de fotos que ya no existen
-const keep = new Set(result.map((r) => r.id))
+const keep = new Set(result.filter((r) => r.section !== 'oculta').map((r) => r.id))
 for (const f of await readdir(OUT)) {
   const id = f.replace(/-\d+\.(avif|webp)$/, '')
   if (!keep.has(id)) await rm(path.join(OUT, f))

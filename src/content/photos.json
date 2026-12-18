@@ -83,13 +83,8 @@
     "src": "photos/1797607466352-d832",
     "width": 1080,
     "height": 1920,
-    "widths": [
-      480,
-      800,
-      1080
-    ],
+    "widths": [],
     "orientation": "portrait",
-    "blur": "data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAADQBwCdASoYACsAPu1or0+ppiSiKqoBMB2JQBcczZLr5kd3cYWVKqpraY92vy5K++9WHQOLmbn+5o3+DjHHnIH6qUBoNLv0AAD+7qGd4g65EZ1W+BDsdjk6CyFtntDZmDs436SPDGW+3JKF6GgaM1nvjoYX7YY9PUhgwJKgMaaryJ8waes6ZzeLRzpOpWjMCITGY5fx5ud3bzFuZYd7kyogtVJwUS1un1dFGKp1z2zydvTFz41as8IFu+7Amc/LyT5PU5L/gqKi13N8HMYcBAFfpsba7IvWxAk8z21iGfl2V6AedyJd/k5c4nmknq595NE1/JXenaobCvmaLPSUnKtkxh/dg9b2Cr3WwjISfvNo8cAA",
     "alt": "Mariannys",
     "caption": "",
     "section": "oculta",
@@ -149,6 +144,24 @@
     "alt": "Mariannys",
     "caption": "",
     "section": "galeria",
+    "focalPoint": "50% 30%"
+  },
+  {
+    "id": "1797607466387-06ba",
+    "file": "1797607466387.jpg",
+    "hash": "06baff51",
+    "src": "photos/1797607466387-06ba",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      480,
+      720
+    ],
+    "orientation": "portrait",
+    "blur": "data:image/webp;base64,UklGRnoBAABXRUJQVlA4IG4BAAAQCQCdASoYACsAPu10rlGppyQiqrgIATAdiWIAtRulAh5/2ahGWg1LSgyDT3rMyfOrPVDLdge3265ByoOroVzuEsyKAiZS3iVHXieG4uo+0AAA/r0oQoCiMBhhY8FK543jsQyfY0GlBFwYaslTMXh/X+QP74bXbcDQflgqISL9fC+nxq+3P+kgM03Iq7QWdyjo+92tpMlAB3uTlAKnTDLMFj/pkigcp1cW2kZf9vlSmlMCfXKqAcKqIhdJEvIui1w116mlUglfBYUaKWoeJHo421wpgz/gkoRp9rR+FuaUCYOxbXiw80YshF8CjzmEEcoMuKD+QPjn2JvIePKXFoLwFIS+jpzhjq+u8ZdMCj0UPClSTO7WhKrM1PPDxgTgevuV7PjacvAD2jSf2VkP1du6Onx3wG5cvlgS5e7hEnCr/r91gSwIkErhQvP25hbaZVnjsoRjPpPgdwKFkqsd9XzALOTSY5m/8lmHdakAAAA=",
+    "alt": "Mariannys",
+    "caption": "",
+    "section": "orgullo",
     "focalPoint": "50% 30%"
   },
   {
@@ -227,6 +240,24 @@
     "caption": "",
     "section": "pena",
     "focalPoint": "50% 30%"
+  },
+  {
+    "id": "1797607466424-5bb6",
+    "file": "1797607466424.jpg",
+    "hash": "5bb6f5cd",
+    "src": "photos/1797607466424-5bb6",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      480,
+      720
+    ],
+    "orientation": "portrait",
+    "blur": "data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAAAQBwCdASoYACsAPu1wslKppiSipWmZMB2JQBdgTZGrAboqSjvuHFgU4nuFzeat4L0/1Lt3XBalZAKYvcJPdb/3cAD+6HxuHiN5y6mxwg9PnnNdvNawnJoIjT+eFS5nUgGhs3nbPB66Z6BykJ2t79HWLsAfHXeKvG2zLv8nyuIbL8sltOZ9oCGSwoAmHtKPC5LcJ5hHVocrVEEOnPB2bsI7V5VijL12U7+pNa1UAW22rKOFhaBK1vZdRZjiUAyZ+xAPptjgM2QEe2RD2tm20rxavmStcvPgLdOXUSBk6qUM7sz4ljU5YoWg0S/IkzsjIWg76rtfg4Kfzz3lOX781Kyt/sAck7Edh0H3DynexwcjI64zAhnDWRrTE7aSf3cSDj5j7OtH2KS+82QoRNy53Uqn714tAAAA",
+    "alt": "Mariannys con flores",
+    "caption": "",
+    "section": "orgullo",
+    "focalPoint": "50% 35%"
   },
   {
     "id": "1797607466432-37ec",
@@ -476,24 +507,6 @@
     "focalPoint": "50% 30%"
   },
   {
-    "id": "1797607466424-5bb6",
-    "file": "1797607466424.jpg",
-    "hash": "5bb6f5cd",
-    "src": "photos/1797607466424-5bb6",
-    "width": 720,
-    "height": 1280,
-    "widths": [
-      480,
-      720
-    ],
-    "orientation": "portrait",
-    "blur": "data:image/webp;base64,UklGRkIBAABXRUJQVlA4IDYBAAAQBwCdASoYACsAPu1wslKppiSipWmZMB2JQBdgTZGrAboqSjvuHFgU4nuFzeat4L0/1Lt3XBalZAKYvcJPdb/3cAD+6HxuHiN5y6mxwg9PnnNdvNawnJoIjT+eFS5nUgGhs3nbPB66Z6BykJ2t79HWLsAfHXeKvG2zLv8nyuIbL8sltOZ9oCGSwoAmHtKPC5LcJ5hHVocrVEEOnPB2bsI7V5VijL12U7+pNa1UAW22rKOFhaBK1vZdRZjiUAyZ+xAPptjgM2QEe2RD2tm20rxavmStcvPgLdOXUSBk6qUM7sz4ljU5YoWg0S/IkzsjIWg76rtfg4Kfzz3lOX781Kyt/sAck7Edh0H3DynexwcjI64zAhnDWRrTE7aSf3cSDj5j7OtH2KS+82QoRNy53Uqn714tAAAA",
-    "alt": "Mariannys con flores",
-    "caption": "",
-    "section": "orgullo",
-    "focalPoint": "50% 35%"
-  },
-  {
     "id": "1797607466524-ffa1",
     "file": "1797607466524.jpg",
     "hash": "ffa12b5c",
@@ -512,23 +525,5 @@
     "caption": "",
     "section": "orgullo",
     "focalPoint": "55% 40%"
-  },
-  {
-    "id": "1797607466387-06ba",
-    "file": "1797607466387.jpg",
-    "hash": "06baff51",
-    "src": "photos/1797607466387-06ba",
-    "width": 720,
-    "height": 1280,
-    "widths": [
-      480,
-      720
-    ],
-    "orientation": "portrait",
-    "blur": "data:image/webp;base64,UklGRnoBAABXRUJQVlA4IG4BAAAQCQCdASoYACsAPu10rlGppyQiqrgIATAdiWIAtRulAh5/2ahGWg1LSgyDT3rMyfOrPVDLdge3265ByoOroVzuEsyKAiZS3iVHXieG4uo+0AAA/r0oQoCiMBhhY8FK543jsQyfY0GlBFwYaslTMXh/X+QP74bXbcDQflgqISL9fC+nxq+3P+kgM03Iq7QWdyjo+92tpMlAB3uTlAKnTDLMFj/pkigcp1cW2kZf9vlSmlMCfXKqAcKqIhdJEvIui1w116mlUglfBYUaKWoeJHo421wpgz/gkoRp9rR+FuaUCYOxbXiw80YshF8CjzmEEcoMuKD+QPjn2JvIePKXFoLwFIS+jpzhjq+u8ZdMCj0UPClSTO7WhKrM1PPDxgTgevuV7PjacvAD2jSf2VkP1du6Onx3wG5cvlgS5e7hEnCr/r91gSwIkErhQvP25hbaZVnjsoRjPpPgdwKFkqsd9XzALOTSY5m/8lmHdakAAAA=",
-    "alt": "Mariannys",
-    "caption": "",
-    "section": "orgullo",
-    "focalPoint": "50% 30%"
   }
 ]
