@@ -1,0 +1,8 @@
+node_modules
+dist
+fotos-originales/*
+!fotos-originales/.gitkeep
+shots
+.vercel
+*.local
+img/
