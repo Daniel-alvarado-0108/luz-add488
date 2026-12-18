@@ -130,7 +130,9 @@ for (const [section, n] of Object.entries(slots)) {
   const flag = have < n ? `  ← faltan ${n - have}` : have > n ? `  (+${have - n} pasan a la galería)` : ''
   console.log(`  ${section.padEnd(10)} ${have}/${n}${flag}`)
 }
-console.log(`  galeria    ${result.filter((r) => !(r.section in slots)).length} (+ las que sobren)`)
+console.log(`  galeria    ${result.filter((r) => !(r.section in slots) && r.section !== 'oculta').length} (+ las que sobren)`)
+const ocultas = result.filter((r) => r.section === 'oculta').length
+if (ocultas) console.log(`  oculta     ${ocultas} (no se muestran)`)
 console.log(`\nTotal: ${result.length} fotos.`)
 
 if (failed.length) {

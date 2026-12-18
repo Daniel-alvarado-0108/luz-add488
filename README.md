@@ -35,7 +35,7 @@ Tu carta original está guardada sin cambios en `content/carta.md`.
    - actualiza `src/content/photos.json`;
    - te muestra cuántas fotos tiene cada capítulo y cuántas faltan.
 3. Abre `src/content/photos.json` y, en cada foto, ajusta estos campos:
-   - `section`: el capítulo donde va. Puede ser `apareces`, `noche`, `pena`, `luz`, `orgullo`, `prueba` o `galeria`.
+   - `section`: el capítulo donde va. Puede ser `apareces`, `noche`, `pena`, `luz`, `orgullo`, `prueba` o `galeria`. Si pones `oculta`, la foto no aparece en ninguna parte.
    - `caption`: el texto debajo de la polaroid. Es opcional.
    - `alt`: una descripción corta de la foto.
    - `focalPoint`: qué parte de la foto no se debe recortar. `"50% 30%"` significa centro horizontal y un poco arriba.

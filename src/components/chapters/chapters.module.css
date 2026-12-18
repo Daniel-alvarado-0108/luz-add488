@@ -945,3 +945,23 @@
     animation: none;
   }
 }
+
+/* ═══════════════ Celular acostado (poca altura) ═══════════════ */
+@media (orientation: landscape) and (max-height: 500px) {
+  .candle {
+    left: 10%;
+    transform: scale(0.75);
+    transform-origin: 50% 100%;
+    bottom: 12px;
+  }
+  .singlePolaroid,
+  .pairPhoto {
+    width: min(40vw, 60svh);
+  }
+  .counterBig {
+    gap: 3rem;
+  }
+  .num {
+    font-size: clamp(3rem, 18svh, 5rem);
+  }
+}

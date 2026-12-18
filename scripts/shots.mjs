@@ -38,7 +38,7 @@ const matrix = [
 
 const chapters = ['bajo', 'dios', 'altibajos', 'errores', 'apareces', 'noche', 'pena', 'luz', 'orgullo', 'prueba', 'promesas', 'contador', 'galeria', 'gracias']
 
-const outRoot = path.resolve('shots', reduced ? 'reduced' : 'normal')
+const outRoot = path.resolve(args.out ?? 'shots', reduced ? 'reduced' : 'normal')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const problems = []
 

@@ -38,11 +38,12 @@ export function photosFor(section: keyof typeof slotCounts): (PhotoEntry | null)
   return Array.from({ length: count }, (_, i) => list[i] ?? null)
 }
 
-/** Galería: fotos marcadas "galeria", sin sección conocida, o que sobraron de un capítulo. */
+/** Galería: fotos marcadas "galeria", sin sección conocida, o que sobraron de un capítulo. "oculta" no se muestra. */
 export function galleryPhotos(): PhotoEntry[] {
   const used = new Map<string, number>()
   const result: PhotoEntry[] = []
   for (const p of all) {
+    if (p.section === 'oculta') continue
     const max = slotCounts[p.section]
     if (max === undefined) {
       result.push(p)
