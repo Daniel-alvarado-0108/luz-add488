@@ -1,0 +1,105 @@
+.chapter {
+  position: relative;
+  color: var(--fg);
+  min-height: 100svh;
+  padding: var(--space-xl) max(var(--space-m), var(--safe-left)) var(--space-xl) max(var(--space-m), var(--safe-right));
+}
+
+.chapter em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+  font-size: 1.12em;
+}
+
+.inner {
+  position: relative;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* ── Encabezado ── */
+.header {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-s);
+}
+
+.headerCompact {
+  min-height: auto;
+  padding-block: var(--space-l) var(--space-m);
+}
+
+.kicker {
+  font-size: var(--fs-kicker);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.title em {
+  font-size: 1em;
+}
+
+.rule {
+  width: 3rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  margin-top: var(--space-s);
+}
+
+/* ── Pantallas de texto ── */
+.screen {
+  min-height: 72svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-l);
+}
+
+.screenShort {
+  min-height: 52svh;
+}
+
+.lines {
+  max-width: var(--measure);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  font-size: var(--fs-lead);
+  font-family: var(--font-serif);
+  font-weight: 450;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.lines > :nth-child(2) {
+  color: var(--muted);
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    min-height: 100svh;
+  }
+  .screen {
+    min-height: 90svh;
+  }
+}

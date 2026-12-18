@@ -1,0 +1,947 @@
+/* ═══════════════ Comunes ═══════════════ */
+.stickyBackdrop {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.above {
+  position: relative;
+  z-index: 1;
+}
+
+.hint {
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-block: var(--space-m);
+}
+
+.roundBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  transition: background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .roundBtn:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+/* ═══════════════ 2025 · Vela ═══════════════ */
+.candle {
+  position: absolute;
+  left: 50%;
+  bottom: max(9svh, calc(var(--safe-bottom) + 40px));
+  width: 22px;
+  height: 110px;
+  transform: translateX(-50%);
+}
+
+.candleBody {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 22px;
+  height: 66px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #4a4a58 0%, #8d8a96 45%, #5b5a68 100%);
+  opacity: 0.55;
+}
+
+.candleWick {
+  position: absolute;
+  bottom: 64px;
+  left: 10px;
+  width: 2px;
+  height: 8px;
+  background: #222;
+}
+
+.candleFlame {
+  position: absolute;
+  bottom: 70px;
+  left: 4px;
+  width: 14px;
+  height: 30px;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 75%, #fffbe8 0%, #ffd98a 35%, #f39a3d 70%, rgba(240, 120, 40, 0) 100%);
+  transform-origin: 50% 100%;
+  animation: flicker 3.2s ease-in-out infinite;
+}
+
+.candleHalo {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  margin-left: -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 120, 0.16) 0%, rgba(255, 180, 100, 0.05) 40%, transparent 70%);
+  animation: halo 4.4s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(0.96, 1.05) rotate(-1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03, 0.95) rotate(1deg);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scale(0.98, 1.03) rotate(-0.5deg);
+    opacity: 0.97;
+  }
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ═══════════════ Dios me escuchó · Amanecer ═══════════════ */
+.dawnGlow {
+  position: absolute;
+  left: 50%;
+  bottom: -30%;
+  width: min(170vw, 1500px);
+  aspect-ratio: 1;
+  margin-left: max(-85vw, -750px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 222, 160, 0.45) 0%, rgba(233, 194, 122, 0.18) 30%, rgba(233, 194, 122, 0) 62%);
+  transform-origin: 50% 70%;
+}
+
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40svh;
+  background: linear-gradient(to top, rgba(233, 180, 110, 0.22), transparent);
+}
+
+/* ═══════════════ 2026 · Línea que sube y baja ═══════════════ */
+.track {
+  position: relative;
+}
+
+.graph {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: calc(13svh + var(--safe-top));
+  pointer-events: none;
+}
+
+.graphSvg {
+  width: min(100%, 680px);
+  height: auto;
+  overflow: visible;
+}
+
+.graphBase {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 6 12;
+  opacity: 0.45;
+}
+
+.graphGhost {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 4;
+  opacity: 0.1;
+}
+
+.graphLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.graphDot {
+  fill: var(--muted);
+  opacity: 0.35;
+  transition:
+    fill 0.5s ease,
+    opacity 0.5s ease;
+}
+
+.graphDot[data-on='true'] {
+  fill: var(--accent);
+  opacity: 1;
+}
+
+.graphHead {
+  fill: var(--fg);
+}
+
+.hitos {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hito {
+  min-height: 80svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 16svh;
+}
+
+.hito p {
+  max-width: var(--measure);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lead);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) {
+  .track {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-l);
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+  .graph {
+    margin-bottom: 0;
+    align-self: start;
+    align-items: center;
+    padding-top: 0;
+  }
+  .hito {
+    align-items: center;
+    padding-bottom: 0;
+    justify-content: flex-start;
+  }
+  .hito p {
+    text-align: left;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hito {
+    min-height: 100svh;
+  }
+}
+
+/* ═══════════════ Julio · Apareces ═══════════════ */
+.bloomWrap {
+  position: relative;
+  min-height: 70svh;
+  display: grid;
+  place-items: center;
+}
+
+.bloom {
+  position: absolute;
+  width: min(150vw, 1000px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 170, 150, 0.45) 0%, rgba(246, 179, 168, 0.18) 35%, transparent 65%);
+  pointer-events: none;
+}
+
+.destacado {
+  position: relative;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 1.4rem + 5.5vw, 5.6rem);
+  line-height: 1.05;
+  text-align: center;
+  color: var(--fg);
+  text-shadow: 0 0 40px rgba(255, 170, 150, 0.4);
+}
+
+.singlePolaroid {
+  width: min(78vw, 420px);
+  margin: var(--space-l) auto;
+}
+
+/* ═══════════════ Primera noche · filas texto + foto ═══════════════ */
+.pairRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pairPhoto {
+  width: min(72vw, 380px);
+  margin-block: var(--space-s) var(--space-l);
+}
+
+@media (min-width: 1024px) {
+  .pairRow:has(.pairPhoto) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-l);
+    max-width: var(--content-max);
+    margin-inline: auto;
+    min-height: 90svh;
+  }
+  .pairRow[data-flip='true'] .pairPhoto {
+    order: -1;
+  }
+  .pairPhoto {
+    justify-self: center;
+    margin: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pairPhoto {
+    width: min(52vw, 380px);
+  }
+}
+
+/* ═══════════════ Tu pena · pila y dispersión ═══════════════ */
+.deckWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  margin-block: var(--space-l);
+}
+
+.deck {
+  position: relative;
+  width: min(78vw, 360px);
+  aspect-ratio: 4 / 5.7;
+}
+
+@media (min-width: 640px) {
+  .deck {
+    width: min(52vw, 420px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .deck {
+    width: auto;
+    height: 82svh;
+  }
+}
+
+.deckCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.deckCard > * {
+  width: 100%;
+}
+
+.deckControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.deckCount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  min-width: 9rem;
+  line-height: 1.2;
+}
+
+.deckCount small {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scatter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  max-width: var(--content-max);
+  margin: var(--space-l) auto var(--space-xl);
+  align-items: start;
+}
+
+/* ═══════════════ Tú eras la luz ═══════════════ */
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: min(170vw, 1500px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 235, 0.85) 0%, rgba(255, 236, 190, 0.35) 28%, transparent 60%);
+  animation: breathe 9s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.fullBleed {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 82svh;
+  max-height: 1100px;
+  margin-block: var(--space-l);
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .fullBleed {
+    height: 100svh;
+  }
+}
+
+/* ═══════════════ Orgullo · retratos ═══════════════ */
+.portraitRow {
+  display: flex;
+  flex-direction: column;
+}
+
+.portrait {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  aspect-ratio: 4 / 5;
+  max-height: 88svh;
+  overflow: hidden;
+}
+
+.portraitText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-block: var(--space-xl);
+  text-align: center;
+  align-items: center;
+}
+
+.portraitText p {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lead);
+  line-height: 1.28;
+  max-width: var(--measure);
+  text-wrap: balance;
+}
+
+.portraitText p::before {
+  content: '✦';
+  display: block;
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+  .portraitRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-xl);
+    max-width: var(--content-max);
+    margin-inline: auto;
+    min-height: 100svh;
+    padding-block: var(--space-l);
+  }
+  .portrait {
+    width: 100%;
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px -30px rgba(80, 40, 20, 0.55);
+  }
+  .portraitRow[data-flip='true'] .portrait {
+    order: 2;
+  }
+  .portraitText {
+    text-align: left;
+    align-items: flex-start;
+    padding-block: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .portrait {
+    max-height: 90svh;
+    aspect-ratio: 4 / 5;
+    width: auto;
+    height: 90svh;
+  }
+}
+
+/* ═══════════════ La prueba de que Dios existe ═══════════════ */
+.pruebaChapter {
+  display: grid;
+  align-items: center;
+}
+
+.prueba {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.arch {
+  position: relative;
+  width: min(68vw, 340px);
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 16px 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -30px rgba(120, 60, 30, 0.55);
+}
+
+.pruebaText {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.1rem);
+  line-height: 1.22;
+  text-align: center;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.pruebaText span {
+  display: inline-block;
+  white-space: pre;
+}
+
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) {
+  .prueba {
+    flex-direction: row;
+    gap: var(--space-xl);
+  }
+  .pruebaText {
+    text-align: left;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .arch {
+    width: auto;
+    height: 78svh;
+  }
+}
+
+/* ═══════════════ Promesas · tarjetas ═══════════════ */
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-m) auto 0;
+  max-width: 62rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-m);
+}
+
+.cardSlot {
+  width: min(100%, 17.5rem);
+  height: 15.5rem;
+}
+
+.cardSlot:nth-child(1) {
+  rotate: -1.2deg;
+}
+.cardSlot:nth-child(2) {
+  rotate: 0.8deg;
+}
+.cardSlot:nth-child(3) {
+  rotate: -0.5deg;
+}
+.cardSlot:nth-child(4) {
+  rotate: 1.3deg;
+}
+.cardSlot:nth-child(5) {
+  rotate: -0.9deg;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1100px;
+  text-align: center;
+}
+
+.cardInner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cardFront,
+.cardBack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cardFront {
+  background: linear-gradient(165deg, #fffaf3 0%, #f8e5d4 100%);
+  border: 1px solid rgba(160, 80, 60, 0.18);
+  box-shadow: 0 18px 40px -24px rgba(120, 50, 30, 0.6);
+  color: var(--fg);
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #b9504a 0%, #8c3343 100%);
+  color: #fff5ee;
+  box-shadow: 0 18px 40px -20px rgba(120, 30, 40, 0.7);
+}
+
+.cardNum {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.cardHeart {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.cardText {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* ═══════════════ Contador ═══════════════ */
+.counterChapter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  padding-bottom: var(--space-l);
+}
+
+.counterBig,
+.counterSmall {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.counterBig {
+  gap: clamp(2rem, 8vw, 6rem);
+}
+
+.counterSmall {
+  gap: clamp(1.5rem, 6vw, 4rem);
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.num,
+.numSmall {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.num {
+  font-size: clamp(4.2rem, 2.5rem + 8vw, 9rem);
+  color: var(--accent);
+}
+
+.numSmall {
+  font-size: clamp(2.2rem, 1.6rem + 3vw, 3.6rem);
+}
+
+.unitLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ═══════════════ Galería ═══════════════ */
+.masonry {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-m) auto 0;
+  max-width: 90rem;
+  columns: 2;
+  column-gap: clamp(10px, 2vw, 20px);
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    columns: 3;
+  }
+}
+@media (min-width: 1024px) {
+  .masonry {
+    columns: 4;
+  }
+}
+@media (min-width: 1600px) {
+  .masonry {
+    columns: 5;
+  }
+}
+
+.masonryItem {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: clamp(10px, 2vw, 20px);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.masonryBtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.masonryBtn img {
+  transition: transform 0.8s var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .masonryBtn:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* ═══════════════ Gracias ═══════════════ */
+.graciasChapter {
+  padding-bottom: calc(var(--space-l) + var(--safe-bottom));
+}
+
+.final {
+  min-height: 60svh;
+  display: grid;
+  place-items: center;
+}
+
+.finalBtn {
+  position: relative;
+  min-height: 56px;
+  padding: 1rem 2.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.finalBtnGlow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent);
+  animation: ring 3s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.3, 1.7);
+    opacity: 0;
+  }
+}
+
+.finalMsg {
+  text-align: center;
+}
+
+.finalText {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 1.4rem + 4.2vw, 4.6rem);
+  line-height: 1.08;
+  max-width: 14ch;
+  margin-inline: auto;
+  text-wrap: balance;
+  text-shadow: 0 0 40px rgba(255, 200, 150, 0.35);
+}
+
+.firma {
+  margin-top: var(--space-m);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--muted);
+}
+
+.rain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rainDrop,
+.rainHeart {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 2;
+  animation-fill-mode: both;
+}
+
+.rainDrop {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6dc 0%, rgba(255, 210, 150, 0.75) 40%, transparent 72%);
+}
+
+.rainHeart {
+  width: auto !important;
+  height: auto !important;
+  line-height: 1;
+  color: #ffb3a7;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(2vw, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.backBtn {
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.date {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: var(--muted);
+}
+
+/* ═══════════════ Movimiento reducido ═══════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .candleFlame,
+  .candleHalo,
+  .sun,
+  .finalBtnGlow {
+    animation: none;
+  }
+}
