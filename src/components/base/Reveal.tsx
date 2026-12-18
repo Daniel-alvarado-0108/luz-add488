@@ -6,12 +6,12 @@ import s from './story.module.css'
 
 const container: Variants = {
   hidden: {},
-  shown: { transition: { staggerChildren: 0.55, delayChildren: 0.1 } },
+  shown: { transition: { staggerChildren: 0.4, delayChildren: 0.05 } },
 }
 
 export const lineVariants: Variants = {
-  hidden: { opacity: 0, y: 22 },
-  shown: { opacity: 1, y: 0, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 16 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } },
 }
 
 /** Revela sus hijos (motion.*) uno a uno al entrar en pantalla. */
@@ -42,7 +42,7 @@ export function ChapterHeader({ kicker, title, compact }: { kicker?: string; tit
 export function Screen({ lines, short }: { lines: Pantalla; short?: boolean }) {
   return (
     <div className={`${s.screen} ${short ? s.screenShort : ''}`}>
-      <Reveal className={s.lines} amount={0.7}>
+      <Reveal className={s.lines} amount={0.45}>
         {lines.map((l, i) => (
           <motion.p key={i} variants={lineVariants}>
             {rich(l)}
