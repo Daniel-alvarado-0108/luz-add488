@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { config } from './src/content/config'
+import { config } from './src/content/config.ts'
 
 // Rellena título, descripción y URL absoluta de og:image desde src/content/config.ts
 function metaFromConfig(): Plugin {
